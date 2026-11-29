@@ -1,31 +1,18 @@
 ﻿using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Metadata.Internal;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Options;
+using Microsoft.IdentityModel.Tokens;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using OMT.DataAccess.Context;
 using OMT.DataAccess.Entities;
 using OMT.DataService.Interface;
-using OMT.DTO;
-using System;
-using System.Data;
-using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
-using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
-using System.Net.Http;
-using System.Text;
-using System.Threading.Tasks;
-using static System.Runtime.InteropServices.JavaScript.JSType;
-using System.Diagnostics;
-using Microsoft.Extensions.Options;
 using OMT.DataService.Settings;
-using Microsoft.IdentityModel.Tokens;
-using Microsoft.EntityFrameworkCore.Metadata;
-using Microsoft.Extensions.Configuration;
+using OMT.DTO;
+using System.Data;
 using System.Net.Http.Headers;
-using System.Text.Json;
-using System.Threading.Tasks;
-using System.Globalization;
-using Azure.Storage.Sas;
+using System.Text;
 
 
 namespace OMT.DataService.Service
@@ -40,8 +27,7 @@ namespace OMT.DataService.Service
         private readonly IOptions<EmailDetailsSettings> _emailDetailsSettings;
         private readonly IConfiguration _configuration;
         private readonly IOptions<MoveToSecondKeySettings> _moveToSecondKeySettings;
-        private readonly IOptions<Create_batchesSettings> _create_batchesSettings;
-        public TemplateService(OMTDataContext oMTDataContext, IOptions<TrdStatusSettings> authSettings, IOptions<EmailDetailsSettings> emailDetailsSettings, IConfiguration configuration, IOptions<HastatusSettings> hastatusSettings, IOptions<MoveToSecondKeySettings> moveToSecondKeySettings, IOptions<Create_batchesSettings> create_batchesSettings)
+        public TemplateService(OMTDataContext oMTDataContext, IOptions<TrdStatusSettings> authSettings, IOptions<EmailDetailsSettings> emailDetailsSettings, IConfiguration configuration, IOptions<HastatusSettings> hastatusSettings, IOptions<MoveToSecondKeySettings> moveToSecondKeySettings)
         {
             _oMTDataContext = oMTDataContext;
             _authSettings = authSettings;
@@ -49,7 +35,6 @@ namespace OMT.DataService.Service
             _configuration = configuration;
             _hastatusSettings = hastatusSettings;
             _moveToSecondKeySettings = moveToSecondKeySettings;
-            _create_batchesSettings = create_batchesSettings;
         }
         public ResultDTO CreateTemplate(CreateTemplateDTO createTemplateDTO)
         {
@@ -1130,76 +1115,76 @@ namespace OMT.DataService.Service
             return resultDTO;
         }
 
-        private void CreateBatchesApiAsync(string skillsetname)
-        {
-            var url = _create_batchesSettings.Value.TriggerURL;
+        //private void CreateBatchesApiAsync(string skillsetname)
+        //{
+        //    var url = _create_batchesSettings.Value.TriggerURL;
 
-            url = url.Replace("skillsetname", skillsetname.ToLower().Trim());
+        //    url = url.Replace("skillsetname", skillsetname.ToLower().Trim());
 
-            try
-            {
-                using (HttpClient client = new HttpClient())
-                {
-                    //client.DefaultRequestHeaders.Add("Accept", "application/json");
+        //    try
+        //    {
+        //        using (HttpClient client = new HttpClient())
+        //        {
+        //            //client.DefaultRequestHeaders.Add("Accept", "application/json");
 
-                    //var json = Newtonsoft.Json.JsonConvert.SerializeObject();
-                    //var content = new StringContent(json, Encoding.UTF8, "application/json");
+        //            //var json = Newtonsoft.Json.JsonConvert.SerializeObject();
+        //            //var content = new StringContent(json, Encoding.UTF8, "application/json");
 
-                    var webApiUrl = new Uri(url);
-                    var response = client.PostAsync(webApiUrl, null).Result;
+        //            var webApiUrl = new Uri(url);
+        //            var response = client.PostAsync(webApiUrl, null).Result;
 
-                    if (response.IsSuccessStatusCode)
-                    {
-                        var responseData = response.Content.ReadAsStringAsync().Result;
+        //            if (response.IsSuccessStatusCode)
+        //            {
+        //                var responseData = response.Content.ReadAsStringAsync().Result;
 
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
+        //            }
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
 
-                throw;
-            }
-        }
+        //        throw;
+        //    }
+        //}
 
-        private void CreateBatchesDocPrepApiAsync(string skillsetname)
-        {
-            var url = _create_batchesSettings.Value.DocPrepTriggerURL;
+        //private void CreateBatchesDocPrepApiAsync(string skillsetname)
+        //{
+        //    var url = _create_batchesSettings.Value.DocPrepTriggerURL;
 
-            url = url.Replace("skillsetname", skillsetname.ToLower().Trim());
+        //    url = url.Replace("skillsetname", skillsetname.ToLower().Trim());
 
-            try
-            {
-                using (HttpClient client = new HttpClient())
-                {
-                    //client.DefaultRequestHeaders.Add("Accept", "application/json");
+        //    try
+        //    {
+        //        using (HttpClient client = new HttpClient())
+        //        {
+        //            //client.DefaultRequestHeaders.Add("Accept", "application/json");
 
-                    //var json = Newtonsoft.Json.JsonConvert.SerializeObject();
-                    //var content = new StringContent(json, Encoding.UTF8, "application/json");
+        //            //var json = Newtonsoft.Json.JsonConvert.SerializeObject();
+        //            //var content = new StringContent(json, Encoding.UTF8, "application/json");
 
-                    var webApiUrl = new Uri(url);
-                    var response = client.PostAsync(webApiUrl, null).Result;
+        //            var webApiUrl = new Uri(url);
+        //            var response = client.PostAsync(webApiUrl, null).Result;
 
-                    if (response.IsSuccessStatusCode)
-                    {
-                        var responseData = response.Content.ReadAsStringAsync().Result;
+        //            if (response.IsSuccessStatusCode)
+        //            {
+        //                var responseData = response.Content.ReadAsStringAsync().Result;
 
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
+        //            }
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
 
-                throw;
-            }
-        }
+        //        throw;
+        //    }
+        //}
 
 
-        public void CallAsyncHaStatusAPI(HaStatusDTO haStatusDTO)
-        {
-            // Fire-and-forget, ensuring the main thread is not blocked
-            _ = SendPostRequest_RIC_Async(haStatusDTO);
-        }
+        //public void CallAsyncHaStatusAPI(HaStatusDTO haStatusDTO)
+        //{
+        //    // Fire-and-forget, ensuring the main thread is not blocked
+        //    _ = SendPostRequest_RIC_Async(haStatusDTO);
+        //}
 
         private async Task SendPostRequest_RIC_Async(HaStatusDTO haStatusDTO)
         {

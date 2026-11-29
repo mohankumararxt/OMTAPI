@@ -37,7 +37,9 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "PrevDaySystemPendingCalc", 
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DataArchive", "DataArchive\DataArchive.csproj", "{DD2EE601-C406-43B5-9655-4DEBFE2A3ADC}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CreateInvoiceSummary", "CreateInvoiceSummary\CreateInvoiceSummary.csproj", "{C6FD0E67-ED7B-46CE-8AD1-364EFD3AAD25}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CreateInvoiceSummary", "CreateInvoiceSummary\CreateInvoiceSummary.csproj", "{C6FD0E67-ED7B-46CE-8AD1-364EFD3AAD25}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HardStateAndPriorityCount", "HardStateAndPriorityCount\HardStateAndPriorityCount.csproj", "{3C9BC02C-B455-43D0-8000-847E83464726}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -117,6 +119,10 @@ Global
 		{C6FD0E67-ED7B-46CE-8AD1-364EFD3AAD25}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{C6FD0E67-ED7B-46CE-8AD1-364EFD3AAD25}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{C6FD0E67-ED7B-46CE-8AD1-364EFD3AAD25}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3C9BC02C-B455-43D0-8000-847E83464726}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3C9BC02C-B455-43D0-8000-847E83464726}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3C9BC02C-B455-43D0-8000-847E83464726}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3C9BC02C-B455-43D0-8000-847E83464726}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
