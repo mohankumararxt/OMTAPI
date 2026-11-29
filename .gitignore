@@ -158,3 +158,6 @@
 /DataArchive/bin/Release/net8.0
 /DataArchive/Properties/PublishProfiles
 /PendingSciOrders/Properties/PublishProfiles
+/HardStateAndPriorityCount/bin
+/HardStateAndPriorityCount/obj
+/HardStateAndPriorityCount/Properties/PublishProfiles
